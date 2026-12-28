@@ -1,6 +1,6 @@
 # Intelli Termux Bootstrap
 
-Automated bootstrap builder for [Intelli](https://github.com/spidertox/Intelli), producing ready-to-install Termux rootfs archives (`bootstrap-<arch>.zip`) configured for Intelli's companion apps ([Termux:API](https://github.com/spidertox/Termux-api) and [Termux:X12](https://github.com/spidertox/Termux-x12)).
+Automated bootstrap builder for [Intelli](https://github.com/Spidertox-Labs/Antitox-Code), producing ready-to-install Termux rootfs archives (`bootstrap-<arch>.zip`) configured for Intelli's companion apps ([Termux:API](https://github.com/Spidertox-Labs/Termux-api) and [Termux:X12](https://github.com/Spidertox-Labs/Termux-x12)).
 
 ## Why Two Modes Are Supported
 
@@ -15,13 +15,13 @@ Intelli ships two Android application IDs:
 
 - **Core Termux System**: `apt`, `dpkg`, `bash`, `dash`, `coreutils`, `findutils`, `diffutils`, `gawk`, `grep`, `sed`, `tar`, `gzip`, `bzip2`, `xz-utils`, `unzip`, `curl`, `ca-certificates`, `termux-tools`, `termux-exec`, `termux-am`, `termux-core`, `termux-keyring`.
 - **Intelli Companion Integration**:
-  - **`termux-api`** compiled against `com.intelli.api` (`com.intelli.api://listen`, `com.intelli.api/.TermuxApiReceiver`, `com.intelli.api/.KeepAliveService`) for [spidertox/Termux-api](https://github.com/spidertox/Termux-api).
-  - **`x11-repo`** pre-configured so `intelli-termux-x12` from [spidertox/Termux-x12](https://github.com/spidertox/Termux-x12) and desktop environments (`xfce4`, `lxqt`, `dbus`) install cleanly.
+  - **`termux-api`** compiled against `com.intelli.api` (`com.intelli.api://listen`, `com.intelli.api/.TermuxApiReceiver`, `com.intelli.api/.KeepAliveService`) for [Spidertox-Labs/Termux-api](https://github.com/Spidertox-Labs/Termux-api).
+  - **`x11-repo`** pre-configured so `intelli-termux-x12` from [Spidertox-Labs/Termux-x12](https://github.com/Spidertox-Labs/Termux-x12) and desktop environments (`xfce4`, `lxqt`, `dbus`) install cleanly.
 - **Extras**: `git`, `zsh` (customizable via `ADDITIONAL_PACKAGES`).
 
 ## Building via GitHub Actions
 
-1. Open [Actions → Build Intelli Termux Bootstrap](https://github.com/spidertox/Termux-botstrap/actions/workflows/build-bootstrap.yml).
+1. Open [Actions → Build Intelli Termux Bootstrap](https://github.com/Spidertox-Labs/Termux-botstrap/actions/workflows/build-bootstrap.yml).
 2. Click **Run workflow** and select:
    - **`package_name`**: `com.termux` (default) or `com.intelli`
    - **`target_arch`**: `aarch64` (default), `arm`, `x86_64`, or `i686`
@@ -29,8 +29,8 @@ Intelli ships two Android application IDs:
    - **`additional_packages`**: space-separated packages (default `git zsh`)
    - **`include_termux_api`**: build/bundle `termux-api` for `com.intelli.api`
    - **`include_x11_repo`**: bundle `x11-repo`
-   - **`create_release`**: publish `.zip` and `SHA256SUMS.txt` to [Releases](https://github.com/spidertox/Termux-botstrap/releases)
+   - **`create_release`**: publish `.zip` and `SHA256SUMS.txt` to [Releases](https://github.com/Spidertox-Labs/Termux-botstrap/releases)
 
 ## Intelli Integration
 
-Intelli's `LocalEnvironmentManager` checks [spidertox/Termux-botstrap Releases](https://github.com/spidertox/Termux-botstrap/releases/latest) first when installing the base minimum Termux environment (with upstream `termux/termux-packages` as fallback).
+Intelli's `LocalEnvironmentManager` checks [Spidertox-Labs/Termux-botstrap Releases](https://github.com/Spidertox-Labs/Termux-botstrap/releases/latest) first when installing the base minimum Termux environment (with upstream `termux/termux-packages` as fallback).
